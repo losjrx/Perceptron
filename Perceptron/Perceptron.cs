@@ -36,7 +36,7 @@ namespace Perceptron
 
         public double Somatorio(int n1, int n2)
         {
-            return (bias * wb) + (n1 * wb) + (n2 * w2);
+            return (bias * wb) + (n1 * w1) + (n2 * w2);
         }
 
         public int Saida(double soma)
@@ -79,18 +79,18 @@ namespace Perceptron
 
                     if (mostrarPassos)
                     {
-                        Console.WriteLine($"{amostra.nome,-10} N1 = {amostra.N1} N2 = {amostra.N2} |" +
+                        Console.Write($"{amostra.nome,-10} N1 = {amostra.N1} N2 = {amostra.N2} |" +
                             $"Soma = {soma,3} Saída = {saida} Desejada = {amostra.SaidaDesejada} Erro = {erro,2} |");
                     }
 
                     //SEM ERRO, VAI PARA O PRÓXIMO
-                    if(saida == 0)
+                    if(erro == 0)
                     {
                         if (mostrarPassos)
                         {
-                            Console.WriteLine("OK, manter pesos.");
-                            continue;
+                            Console.WriteLine(" OK, manter pesos.");
                         }
+                        continue;
                     }
 
                     //SAÍDA INCORRETA => Wnovo = Wanterior + (erro * taxaAprendizagem * sinalEntrada)
@@ -103,7 +103,7 @@ namespace Perceptron
 
                     if (mostrarPassos)
                     {
-                        Console.WriteLine($"Corrige -> Wb = {wb,2} W1 = {w1,2} W2 = {w2,2}");
+                        Console.WriteLine($" Corrige -> Wb = {wb,2} W1 = {w1,2} W2 = {w2,2}");
                     }
                 }
             }
