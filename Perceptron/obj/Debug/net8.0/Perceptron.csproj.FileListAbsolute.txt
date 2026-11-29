@@ -1,0 +1,5 @@
+C:\Users\lauis\source\repos\Perceptron\Perceptron\obj\Debug\net8.0\Perceptron.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lauis\source\repos\Perceptron\Perceptron\obj\Debug\net8.0\Perceptron.AssemblyInfoInputs.cache
+C:\Users\lauis\source\repos\Perceptron\Perceptron\obj\Debug\net8.0\Perceptron.AssemblyInfo.cs
+C:\Users\lauis\source\repos\Perceptron\Perceptron\obj\Debug\net8.0\Perceptron.csproj.CoreCompileInputs.cache
+C:\Users\lauis\source\repos\Perceptron\Perceptron\obj\Debug\net8.0\Perceptron.sourcelink.json
