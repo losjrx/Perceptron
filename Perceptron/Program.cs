@@ -52,7 +52,90 @@ foreach(var amostra in amostras)
     Console.WriteLine($"{amostra.nome,-10} ({amostra.N1}{amostra.N2}) -> {saida} = {classe,-10} [{status}]");
 }
 
-///////////////////////////////////////////////////////////////
+////////////////// Questão 1 \\\\\\\\\\\\\\\\\\\\\
+
+Titulo("3 - Questão 1: Treinamento em todas as ordens possíveis (4!)");
+Console.WriteLine($"{"#",3}  {"Ordem de apresentação",-22} {"Épocas",6} {"Apresent.",9} {"Correções",9}  {"Pesos finais (Wb, W1, W2)",-26} {"Classifica tudo?"}");
+
+var resultados = new List<(List<Amostra> ordem, ResultadoTreinamento resultado, bool acertaTudo)>();
+int n = 0;
+
+foreach(var ordem in Permutacoes(amostras))
+{
+    n++;
+    var res = rede.Treinar(ordem);
+    var acertaTudo = amostras.All(a => rede.Classificar(a.N1, a.N2) == a.SaidaDesejada);
+    resultados.Add((ordem, res, acertaTudo));
+
+    string nomes = string.Join(",", ordem.Select(a => a.nome[..3]));
+    string pesos = $"({res.wb:0.##}, {res.w1:0.##}, {res.w2:0.##})";
+    Console.WriteLine($"{n,3}  {nomes,-22} {res.epocas,6} {res.apresentacoes,9} {res.correcoes,9}  {pesos,-26} {(acertaTudo ? "sim" : "NÃO")}");
+}
+
+int convergiram = resultados.Count(r => r.resultado.convergiu);
+int acertaramTudo = resultados.Count(r => r.acertaTudo);
+var correcoesDistintas = resultados.Select(r => r.resultado.correcoes).Distinct().OrderBy(c => c).ToList();
+var gruposPesos = resultados
+    .GroupBy(r => (r.resultado.wb, r.resultado.w1, r.resultado.w2))
+    .OrderByDescending(g => g.Count())
+    .ToList();
+
+Console.WriteLine();
+Console.WriteLine($"Ordens que convergiram: {convergiram} de {resultados.Count}");
+Console.WriteLine($"Ordens que classificam os {amostras.Count} corretamente: {acertaramTudo} de {resultados.Count}");
+Console.WriteLine($"Épocas: mín {resultados.Min(r => r.resultado.epocas)} | máx {resultados.Max(r => r.resultado.epocas)}");
+Console.WriteLine($"Quantidades de correções observadas: {string.Join(", ", correcoesDistintas)}");
+Console.WriteLine($"Conjuntos de pesos finais diferentes: {gruposPesos.Count}");
+foreach (var g in gruposPesos)
+{
+    Console.WriteLine($"  ({g.Key.wb:0.##}, {g.Key.w1:0.##}, {g.Key.w2:0.##}): {g.Count()} ordem(ns)");
+}
+
+static IEnumerable<List<T>> Permutacoes<T>(List<T> itens)
+{
+    if (itens.Count <= 1)
+    {
+        yield return new List<T>(itens);
+        yield break;
+    }
+
+    for (int i = 0; i < itens.Count; i++)
+    {
+        var restante = new List<T>(itens);
+        restante.RemoveAt(i);
+
+        foreach (var perm in Permutacoes(restante))
+        {
+            perm.Insert(0, itens[i]);
+            yield return perm;
+        }
+    }
+}
+
+
+////////////////// Questão 2 \\\\\\\\\\\\\\\\\\\\\
+
+Titulo("4 - Questão 2: Número máximo de iterações");
+
+int maxCorrecoes = resultados.Max(r => r.resultado.correcoes);
+int minCorrecoes = resultados.Min(r => r.resultado.correcoes);
+int maxEpocas = resultados.Max(r => r.resultado.epocas);
+int minEpocas = resultados.Min(r => r.resultado.epocas);
+var pioresOrdens = resultados.Where(r => r.resultado.correcoes == maxCorrecoes).ToList();
+
+Console.WriteLine($"{"Correções de pesos (mín | máx):",-40} {minCorrecoes} | {maxCorrecoes}");
+Console.WriteLine($"{"Épocas, incluindo a final sem erro:",-40} {minEpocas} | {maxEpocas}");
+Console.WriteLine($"{"Apresentações de entrada (máx):",-40} {maxEpocas * amostras.Count} ({maxEpocas} épocas x {amostras.Count} amostras)");
+
+Console.WriteLine();
+Console.WriteLine($"Ordens com o máximo de {maxCorrecoes} correções ({pioresOrdens.Count} de {resultados.Count}):");
+foreach (var p in pioresOrdens)
+{
+    Console.WriteLine($"  {string.Join(" -> ", p.ordem.Select(a => a.nome)),-42} {p.resultado.epocas} épocas");
+}
+
+//////////////////////////////////////////////////
+
 
 static List<Amostra> LerOrdem(string[] nomes, List<Amostra> amostras)
 {
