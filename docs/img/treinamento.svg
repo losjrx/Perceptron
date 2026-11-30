@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 840" width="760" height="840" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="759" height="839" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="34" font-size="18" font-weight="600" fill="#0b0b0b">Algoritmo de treinamento (método Treinar)</text>
+
+  <g font-size="14" fill="#0b0b0b" text-anchor="middle">
+    <!-- 1. Início -->
+    <rect x="150" y="50" width="300" height="46" rx="23" fill="#eaf2fc" stroke="#2a78d6" stroke-width="1.5"/>
+    <text x="300" y="78">Início: wb = w1 = w2 = 0</text>
+
+    <!-- 2. Nova época -->
+    <rect x="150" y="122" width="300" height="46" rx="6" fill="#ffffff" stroke="#52514e" stroke-width="1.5"/>
+    <text x="300" y="150">Nova época: teveErro = falso</text>
+
+    <!-- 3. Próxima amostra -->
+    <rect x="150" y="194" width="300" height="46" rx="6" fill="#ffffff" stroke="#52514e" stroke-width="1.5"/>
+    <text x="300" y="222">Próxima amostra (N1, N2, desejada d)</text>
+
+    <!-- 4. Cálculo -->
+    <rect x="150" y="266" width="300" height="66" rx="6" fill="#ffffff" stroke="#52514e" stroke-width="1.5"/>
+    <text x="300" y="288" font-family="Consolas, Menlo, monospace" font-size="13">s = wb + N1·w1 + N2·w2</text>
+    <text x="300" y="306" font-family="Consolas, Menlo, monospace" font-size="13">y = (s &gt; 0) ? 1 : 0</text>
+    <text x="300" y="324" font-family="Consolas, Menlo, monospace" font-size="13">erro = d − y</text>
+
+    <!-- 5. Decisão erro = 0 -->
+    <polygon points="300,350 390,392 300,434 210,392" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.5"/>
+    <text x="300" y="397">erro = 0?</text>
+
+    <!-- Mantém pesos -->
+    <rect x="520" y="370" width="180" height="44" rx="6" fill="#ffffff" stroke="#52514e" stroke-width="1.5"/>
+    <text x="610" y="397">Mantém os pesos</text>
+
+    <!-- 6. Atualiza pesos -->
+    <rect x="150" y="460" width="300" height="56" rx="6" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5"/>
+    <text x="300" y="483">Corrige: w ← w + η · erro · x</text>
+    <text x="300" y="503">teveErro = verdadeiro</text>
+
+    <!-- 7. Fim das amostras -->
+    <polygon points="300,540 390,580 300,620 210,580" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.5"/>
+    <text x="300" y="576" font-size="13">Acabaram as</text>
+    <text x="300" y="593" font-size="13">amostras?</text>
+
+    <!-- 8. Converge? -->
+    <polygon points="300,650 390,690 300,730 210,690" fill="#ffffff" stroke="#0b0b0b" stroke-width="1.5"/>
+    <text x="300" y="686" font-size="13">teveErro e</text>
+    <text x="300" y="703" font-size="13">época &lt; máx?</text>
+
+    <!-- 9. Fim -->
+    <rect x="150" y="760" width="300" height="46" rx="23" fill="#eaf2fc" stroke="#2a78d6" stroke-width="1.5"/>
+    <text x="300" y="788">Fim: devolve pesos e estatísticas</text>
+  </g>
+
+  <!-- Nota da regra -->
+  <g font-size="12.5" fill="#52514e">
+    <text x="466" y="478">η = taxa de aprendizagem (1)</text>
+    <text x="466" y="496">x = +1 (bias), N1 ou N2</text>
+  </g>
+
+  <!-- Setas principais -->
+  <g stroke="#52514e" stroke-width="2" fill="none" marker-end="url(#seta)">
+    <line x1="300" y1="96" x2="300" y2="120"/>
+    <line x1="300" y1="168" x2="300" y2="192"/>
+    <line x1="300" y1="240" x2="300" y2="264"/>
+    <line x1="300" y1="332" x2="300" y2="348"/>
+    <line x1="300" y1="434" x2="300" y2="458"/>
+    <line x1="390" y1="392" x2="518" y2="392"/>
+    <line x1="300" y1="516" x2="300" y2="538"/>
+    <polyline points="680,414 680,580 392,580"/>
+    <line x1="300" y1="620" x2="300" y2="648"/>
+    <line x1="300" y1="730" x2="300" y2="758"/>
+    <polyline points="210,580 110,580 110,217 148,217"/>
+    <polyline points="210,690 70,690 70,145 148,145"/>
+  </g>
+
+  <!-- Rótulos das decisões -->
+  <g font-size="13" font-weight="600" fill="#0b0b0b">
+    <text x="440" y="384">Sim</text>
+    <text x="310" y="452">Não</text>
+    <text x="150" y="572">Não</text>
+    <text x="310" y="640">Sim</text>
+    <text x="150" y="682">Sim</text>
+    <text x="310" y="750">Não</text>
+  </g>
+  <text x="96" y="400" font-size="12" fill="#52514e" text-anchor="middle" transform="rotate(-90 96 400)">mesma época</text>
+  <text x="56" y="420" font-size="12" fill="#52514e" text-anchor="middle" transform="rotate(-90 56 420)">nova época</text>
+</svg>

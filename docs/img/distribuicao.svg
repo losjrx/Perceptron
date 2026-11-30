@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="799" height="329" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="34" font-size="18" font-weight="600" fill="#0b0b0b">Distribuição dos resultados nas 24 ordens de apresentação</text>
+
+  <!-- ===================== Correções ===================== -->
+  <text x="70" y="72" font-size="14" font-weight="600" fill="#0b0b0b">Correções de pesos</text>
+  <g stroke="#e4e3df">
+    <line x1="70" y1="100" x2="370" y2="100"/>
+    <line x1="70" y1="153.3" x2="370" y2="153.3"/>
+    <line x1="70" y1="206.7" x2="370" y2="206.7"/>
+  </g>
+  <line x1="70" y1="260" x2="370" y2="260" stroke="#52514e"/>
+  <g font-size="12" fill="#52514e" text-anchor="end">
+    <text x="62" y="264">0</text><text x="62" y="211">4</text><text x="62" y="157">8</text><text x="62" y="104">12</text>
+  </g>
+  <g fill="#2a78d6">
+    <path d="M90,260 V104 Q90,100 94,100 H126 Q130,100 130,104 V260 Z"/>
+    <path d="M230,260 V170.7 Q230,166.7 234,166.7 H266 Q270,166.7 270,170.7 V260 Z"/>
+    <path d="M300,260 V197.3 Q300,193.3 304,193.3 H336 Q340,193.3 340,197.3 V260 Z"/>
+  </g>
+  <g font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="middle">
+    <text x="110" y="92">12</text>
+    <text x="180" y="252">0</text>
+    <text x="250" y="159">7</text>
+    <text x="320" y="186">5</text>
+  </g>
+  <g font-size="13" fill="#0b0b0b" text-anchor="middle">
+    <text x="110" y="280">2</text><text x="180" y="280">3</text><text x="250" y="280">4</text><text x="320" y="280">5</text>
+  </g>
+  <text x="320" y="298" font-size="12" fill="#52514e" text-anchor="middle">máximo</text>
+  <text x="220" y="318" font-size="12" fill="#52514e" text-anchor="middle">correções até convergir</text>
+
+  <!-- ===================== Épocas ===================== -->
+  <text x="470" y="72" font-size="14" font-weight="600" fill="#0b0b0b">Épocas (incluindo a última, sem erro)</text>
+  <g stroke="#e4e3df">
+    <line x1="470" y1="100" x2="700" y2="100"/>
+    <line x1="470" y1="153.3" x2="700" y2="153.3"/>
+    <line x1="470" y1="206.7" x2="700" y2="206.7"/>
+  </g>
+  <line x1="470" y1="260" x2="700" y2="260" stroke="#52514e"/>
+  <g font-size="12" fill="#52514e" text-anchor="end">
+    <text x="462" y="264">0</text><text x="462" y="211">4</text><text x="462" y="157">8</text><text x="462" y="104">12</text>
+  </g>
+  <g fill="#2a78d6">
+    <path d="M490,260 V104 Q490,100 494,100 H526 Q530,100 530,104 V260 Z"/>
+    <path d="M560,260 V157.3 Q560,153.3 564,153.3 H596 Q600,153.3 600,157.3 V260 Z"/>
+    <path d="M630,260 V210.7 Q630,206.7 634,206.7 H666 Q670,206.7 670,210.7 V260 Z"/>
+  </g>
+  <g font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="middle">
+    <text x="510" y="92">12</text>
+    <text x="580" y="145">8</text>
+    <text x="650" y="199">4</text>
+  </g>
+  <g font-size="13" fill="#0b0b0b" text-anchor="middle">
+    <text x="510" y="280">2</text><text x="580" y="280">3</text><text x="650" y="280">4</text>
+  </g>
+  <text x="650" y="298" font-size="12" fill="#52514e" text-anchor="middle">máximo</text>
+  <text x="580" y="318" font-size="12" fill="#52514e" text-anchor="middle">épocas até convergir</text>
+
+  <text x="26" y="180" font-size="12" fill="#52514e" text-anchor="middle" transform="rotate(-90 26 180)">nº de ordens</text>
+</svg>

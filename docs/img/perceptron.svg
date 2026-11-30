@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="799" height="359" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="36" font-size="18" font-weight="600" fill="#0b0b0b">Perceptron de um neurônio</text>
+
+  <!-- Entradas -->
+  <text x="112" y="115" font-size="14" fill="#52514e" text-anchor="end">Bias</text>
+  <text x="112" y="205" font-size="14" fill="#52514e" text-anchor="end">Entrada 1</text>
+  <text x="112" y="295" font-size="14" fill="#52514e" text-anchor="end">Entrada 2</text>
+
+  <circle cx="150" cy="110" r="26" fill="#f1f0ed" stroke="#52514e" stroke-width="1.5"/>
+  <circle cx="150" cy="200" r="26" fill="#ffffff" stroke="#52514e" stroke-width="1.5"/>
+  <circle cx="150" cy="290" r="26" fill="#ffffff" stroke="#52514e" stroke-width="1.5"/>
+  <text x="150" y="116" font-size="17" text-anchor="middle" fill="#0b0b0b">+1</text>
+  <text x="150" y="206" font-size="17" text-anchor="middle" fill="#0b0b0b">N1</text>
+  <text x="150" y="296" font-size="17" text-anchor="middle" fill="#0b0b0b">N2</text>
+
+  <!-- Conexões com pesos -->
+  <line x1="176" y1="110" x2="380" y2="188" stroke="#52514e" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="176" y1="200" x2="378" y2="200" stroke="#52514e" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="176" y1="290" x2="380" y2="212" stroke="#52514e" stroke-width="2" marker-end="url(#seta)"/>
+
+  <rect x="252" y="118" width="40" height="24" rx="12" fill="#fcfcfb" stroke="#2a78d6"/>
+  <text x="272" y="135" font-size="14" font-weight="600" text-anchor="middle" fill="#0b0b0b">wb</text>
+  <rect x="252" y="172" width="40" height="24" rx="12" fill="#fcfcfb" stroke="#2a78d6"/>
+  <text x="272" y="189" font-size="14" font-weight="600" text-anchor="middle" fill="#0b0b0b">w1</text>
+  <rect x="252" y="258" width="40" height="24" rx="12" fill="#fcfcfb" stroke="#2a78d6"/>
+  <text x="272" y="275" font-size="14" font-weight="600" text-anchor="middle" fill="#0b0b0b">w2</text>
+
+  <!-- Somatório -->
+  <circle cx="420" cy="200" r="40" fill="#ffffff" stroke="#0b0b0b" stroke-width="2"/>
+  <text x="420" y="212" font-size="34" text-anchor="middle" fill="#0b0b0b">Σ</text>
+  <text x="420" y="262" font-size="13" text-anchor="middle" fill="#52514e">soma ponderada</text>
+
+  <line x1="460" y1="200" x2="506" y2="200" stroke="#52514e" stroke-width="2" marker-end="url(#seta)"/>
+  <text x="484" y="190" font-size="14" font-style="italic" text-anchor="middle" fill="#0b0b0b">s</text>
+
+  <!-- Função degrau -->
+  <rect x="510" y="160" width="120" height="80" rx="8" fill="#ffffff" stroke="#0b0b0b" stroke-width="2"/>
+  <line x1="522" y1="226" x2="618" y2="226" stroke="#c9c8c3" stroke-width="1"/>
+  <line x1="570" y1="172" x2="570" y2="232" stroke="#c9c8c3" stroke-width="1"/>
+  <polyline points="524,222 570,222 570,178 616,178" fill="none" stroke="#2a78d6" stroke-width="2.5"/>
+  <text x="570" y="262" font-size="13" text-anchor="middle" fill="#52514e">degrau: s &gt; 0 → 1, senão 0</text>
+
+  <line x1="630" y1="200" x2="690" y2="200" stroke="#52514e" stroke-width="2" marker-end="url(#seta)"/>
+
+  <!-- Saída -->
+  <circle cx="720" cy="200" r="26" fill="#ffffff" stroke="#0b0b0b" stroke-width="2"/>
+  <text x="720" y="206" font-size="17" font-style="italic" text-anchor="middle" fill="#0b0b0b">y</text>
+  <text x="720" y="160" font-size="13" text-anchor="middle" fill="#52514e">saída</text>
+  <rect x="672" y="240" width="10" height="10" fill="#2a78d6"/>
+  <text x="688" y="249" font-size="13" fill="#0b0b0b">1 = Cientista</text>
+  <circle cx="677" cy="265" r="5" fill="#eb6834"/>
+  <text x="688" y="270" font-size="13" fill="#0b0b0b">0 = Músico</text>
+
+  <!-- Fórmula -->
+  <text x="400" y="328" font-size="16" text-anchor="middle" fill="#0b0b0b" font-family="Consolas, Menlo, monospace">s = (+1)·wb + N1·w1 + N2·w2</text>
+</svg>
