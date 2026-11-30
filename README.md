@@ -2,7 +2,7 @@
 
 > Trabalho da disciplina **Inteligência Computacional**, do curso de **Sistemas de Informação**.
 >
-> **Aluno(a):** _preencher_ · **Professor(a):** _preencher_
+> **Aluno(a):** Lauis de Oliveira e Silva Junior · **Professor(a):** Celso Gonçalves Camilo Junior
 
 Este projeto implementa, em C# (.NET 8), um **Perceptron de um único neurônio**, o modelo de rede neural proposto por Frank Rosenblatt em 1958. A rede aprende a separar quatro personalidades em duas classes, **Músico** e **Cientista**, a partir de dois sinais de entrada binários.
 
